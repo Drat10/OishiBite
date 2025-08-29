@@ -1,0 +1,111 @@
+﻿@model OishiBite.Models.CartModels.CartViewModel
+@{
+    ViewData["Title"] = "Your Cart";
+}
+
+<section class="cart-page">
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1 class="cart-title">Your Cart</h1>
+            <p class="cart-subtitle">All your selected items in one place.</p>
+        </div>
+
+        @if (TempData["CartSuccess"] != null)
+        {
+            <div class="success-message show">@TempData["CartSuccess"]</div>
+        }
+
+        @if (!Model.IsEmpty)
+        {
+            <form method="post" asp-action="UpdateCartItems">
+                @Html.AntiForgeryToken()
+
+                <div class="cart-items">
+                    @for (int i = 0; i < Model.Items.Count; i++)
+                    {
+                        var item = Model.Items[i];
+                        <div class="cart-item">
+                            <div class="item-content">
+                                <div class="item-image-container">
+                                    <img src="@Url.Content(item.ImagePath ?? "~/images/placeholder.jpg")" alt="@item.Name" class="item-image" />
+                                </div>
+
+                                <div class="item-details">
+                                    <div class="item-info">
+                                        <div class="item-name">@item.Name</div>
+                                        <div class="item-price">Rs @item.Price.ToString("F2")</div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <div class="quantity-controls">
+                                            <form method="post" asp-action="DecreaseQuantity">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                                <button type="submit" class="quantity-btn">-</button>
+                                            </form>
+
+                                            <input type="text" readonly class="quantity-input" value="@item.Quantity" />
+
+                                            <form method="post" asp-action="IncreaseQuantity">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                                <button type="submit" class="quantity-btn">+</button>
+                                            </form>
+                                        </div>
+
+                                        <form method="post" asp-action="RemoveItem" class="remove-form">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                            <button type="submit" class="remove-btn">Remove</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-header">
+                        <h3 class="summary-title">Order Summary</h3>
+                        <p class="summary-subtitle">Review your order below</p>
+                    </div>
+
+                    <div class="summary-row">
+                        <span class="summary-label">Subtotal</span>
+                        <span class="summary-value">Rs @Model.Subtotal.ToString("F2")</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">Delivery</span>
+                        <span class="summary-value">Rs @Model.DeliveryFee.ToString("F2")</span>
+                    </div>
+                    <div class="summary-total">
+                        <span class="total-label">Total</span>
+                        <span class="total-value">Rs @Model.Total.ToString("F2")</span>
+                    </div>
+
+                    <div class="checkout-section">
+                        <a asp-controller="Order" asp-action="Checkout" class="checkout-btn">Checkout</a>
+                    </div>
+                </div>
+            </form>
+
+            <form method="post" asp-action="ClearCart" class="checkout-section">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="update-cart-btn" style="background-color: #e53e3e;">Clear Cart</button>
+            </form>
+        }
+        else
+        {
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart empty-cart-icon"></i>
+                <h3>Your cart is empty</h3>
+                <a asp-controller="Menu" asp-action="Menu" class="back-to-menu">Browse Menu</a>
+            </div>
+        }
+    </div>
+</section>
+
+@section Styles {
+    <link href="~/css/cart.css" rel="stylesheet" />
+}

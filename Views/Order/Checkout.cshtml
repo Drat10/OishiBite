@@ -1,0 +1,135 @@
+﻿@model CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h1 class="checkout-title">Checkout</h1>
+
+<div class="checkout-container">
+    @if (!Model.IsEmpty)
+    {
+        <div class="checkout-content">
+            <div class="checkout-form">
+                <h3>Shipping Information</h3>
+
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["Error"]</div>
+                }
+
+                @if (TempData["OrderSuccess"] != null)
+                {
+                    <div class="alert alert-success">@TempData["OrderSuccess"]</div>
+                }
+
+                <form id="checkout-form" asp-controller="Order" asp-action="PlaceOrder" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <div class="form-group">
+                        <label asp-for="FullName"></label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="ShippingAddress"></label>
+                        <input asp-for="ShippingAddress" class="form-control" />
+                        <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Phone"></label>
+                        <input asp-for="Phone" class="form-control" pattern="^\d{10}$" placeholder="e.g., 9800000000" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Notes"></label>
+                        <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Notes" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="PaymentMethod"></label>
+                        <select asp-for="PaymentMethod" class="form-control" asp-items="Model.PaymentMethods" id="payment-select">
+                            <option value="">-- Select Payment Method --</option>
+                        </select>
+                        <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                    </div>
+
+                    <!-- Show email only if Khalti is selected -->
+                    <div class="form-group d-none" id="email-section">
+                        <label asp-for="CustomerEmail"></label>
+                        <input asp-for="CustomerEmail" class="form-control" placeholder="your@email.com" />
+                        <span asp-validation-for="CustomerEmail" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary place-order-btn">Place Order</button>
+                </form>
+            </div>
+
+            <div class="checkout-summary">
+                <h3>Order Summary</h3>
+                <ul class="summary-items">
+                    @foreach (var item in Model.CartItems)
+                        {
+                            <li class="summary-item">
+                                <span>@item.Name x @item.Quantity</span>
+                                <span>Rs @(item.Subtotal.ToString("0.00"))</span>
+                            </li>
+                        }
+
+                </ul>
+
+                <div class="summary-totals">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>Rs @Model.Subtotal.ToString("0.00")</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Fee:</span>
+                        <span>Rs @Model.DeliveryFee.ToString("0.00")</span>
+                    </div>
+                    <div class="summary-total">
+                        <strong>Total:</strong>
+                        <strong>Rs @Model.Total.ToString("0.00")</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="empty-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <h3>Your cart is empty</h3>
+            <p>Add some delicious items from our menu to get started</p>
+            <a asp-controller="Home" asp-action="Menu" class="back-to-menu">Go to Menu</a>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <link href="~/css/checkout.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+
+    <script>
+        // Toggle email input if Khalti selected
+        $(document).ready(function () {
+            $('#payment-select').on('change', function () {
+                const selected = $(this).val();
+                if (selected === 'Khalti') {
+                    $('#email-section').removeClass('d-none');
+                } else {
+                    $('#email-section').addClass('d-none');
+                }
+            });
+
+            // Trigger on load in case it was already selected
+            $('#payment-select').trigger('change');
+        });
+    </script>
+}

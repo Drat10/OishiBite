@@ -1,0 +1,39 @@
+﻿@model OishiBite.Models.AdminModels.AdminOrderDetailViewModel
+
+@{
+    ViewData["Title"] = "Order Detail";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Order Details - @Model.Order.OrderId</h2>
+
+<div class="order-info">
+    <p><strong>Customer:</strong> @Model.FullName</p>
+    <p><strong>Phone:</strong> @Model.Phone</p>
+    <p><strong>Shipping Address:</strong> @Model.Order.ShippingAddress</p>
+    <p><strong>Ordered On:</strong> @Model.OrderDate.ToString("yyyy-MM-dd")</p>
+    <p><strong>Status:</strong> @Model.OrderStatus</p>
+</div>
+
+<h4>Items</h4>
+<table class="table table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>Food</th>
+            <th>Quantity</th>
+            <th>Price</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Quantity</td>
+                <td>Rs. @item.Price</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p class="text-right"><strong>Total:</strong> Rs. @Model.TotalAmount</p>

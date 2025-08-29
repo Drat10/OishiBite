@@ -1,0 +1,64 @@
+﻿@model OishiBite.Models.OrdersModels.OrderListViewModel
+
+@{
+    ViewData["Title"] = "My Orders";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="order-list">
+    <h2>My Orders</h2>
+
+    @if (Model.Orders == null || !Model.Orders.Any())
+    {
+        <p>You haven't placed any orders yet.</p>
+    }
+    else
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in Model.Orders)
+                {
+                    <tr>
+                        <td>@order.OrderId</td>
+                        <td>@order.OrderDateFormatted</td>
+                        <td>@order.Status</td>
+                       <td>
+                        <a href="@Url.Action("OrderDetails", "Order", new { id = order.OrderId })" class="btn btn-sm btn-info">Details</a>
+
+                        @if (order.Status == "Pending" || order.Status == "InProgress")
+                        {
+                            <form asp-controller="Order" asp-action="CancelOrder" method="post" class="d-inline" onsubmit="return confirm('Cancel this order?');">
+                                <input type="hidden" name="orderId" value="@order.OrderId" />
+                                <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                            </form>
+                        }
+                    </td>
+
+
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <!-- Optional: Pagination controls -->
+        <nav aria-label="Page navigation">
+            <ul class="pagination">
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Index", new { page = i, searchTerm = Model.SearchTerm })">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</section>

@@ -1,0 +1,129 @@
+﻿@model OishiBite.Models.AuthModels.RegisterViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>OishiBite - Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="~/css/Register.css" />
+</head>
+<body>
+    <div class="wrapper">
+    <div class="container">
+        <div class="left-panel">
+            <div class="logo">OishiBite</div>
+
+            <form asp-action="Register" asp-controller="Account" method="post" id="registerForm">
+                @Html.AntiForgeryToken()
+
+                @* <div asp-validation-summary="All" class="summary-error"></div> *@
+                    <div class="input-group">
+                        <label asp-for="FullName"></label>
+                        <input asp-for="FullName" class="input-box" placeholder="Enter your name" />
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                    <div class="input-group ">
+                        <label asp-for="Username"></label>
+                        <input asp-for="Username" class="input-box" placeholder="Enter your username" />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+                <div class="input-group">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" type="email" class="input-box" placeholder="Enter your email" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" type="password" class="input-box" autocomplete="new-password" placeholder="Enter password" />
+                    <span asp-validation-for="Password" class="text-danger"></span>
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="ConfirmPassword"></label>
+                    <input asp-for="ConfirmPassword" type="password" class="input-box" autocomplete="new-password" placeholder="Confirm password" />
+                    <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                </div>
+
+                <div class="input-group">
+                    <label asp-for="Country"></label>
+                    <select asp-for="Country" class="input-box" asp-items="Model.CountryList">
+                        <option value="">Select Country</option>
+                    </select>
+                    <span asp-validation-for="Country" class="text-danger"></span>
+                </div>
+
+                <div class="input-group phone-group">
+                    <label asp-for="MobileNumber"></label>
+                    <div class="phone-input">
+                        <span class="country-code">+977</span>
+                        <input asp-for="MobileNumber" type="tel" class="input-box phone-number" placeholder="Enter Number" />
+                    </div>
+                    <span asp-validation-for="MobileNumber" class="text-danger"></span>
+                </div>
+
+                <div class="terms">
+                    <label>
+                        <input asp-for="AgreeTerms" />
+                        <span>Please agree to all the <a href="#">Terms & Conditions</a></span>
+                    </label>
+                    <span asp-validation-for="AgreeTerms" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn-signup">Sign Up</button>
+
+                <div class="divider">Or</div>
+                <p class="signin-text">
+                    Already Have Account? <a href="/Account/Login">Sign In</a>
+                </p>
+            </form>
+        </div>
+
+        <div class="right-panel">
+            <h2>Express Your Cravings with OishiBite</h2>
+            <img src="~/images/cat.png" asp-append-version="true" alt="Cute Cats" />
+        </div>
+    </div>
+    </div>
+    <!-- Include validation scripts manually if Layout is null -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+                $(document).ready(function () {
+            const form = $('#registerForm');
+            const button = $('.btn-signup');
+
+            // Ensure jQuery Validation is initialized
+            form.validate({
+                // Optional: Customize error placement or rules if needed
+                errorPlacement: function (error, element) {
+                    error.insertAfter(element);
+                }
+            });
+
+            form.on('submit', function (e) {
+                if (form.valid()) {
+                    // Form is valid, disable button and update text
+                    button.prop('disabled', true);
+                    button.text('Signing Up...');
+                } else {
+                    // Prevent submission if form is invalid
+                    e.preventDefault();
+                }
+            });
+
+            // Optional: Reset button state on AJAX failure (if applicable)
+            form.on('ajaxError', function () {
+                button.prop('disabled', false);
+                button.text('Sign Up');
+            });
+        });
+    </script>
+</body>
+</html>

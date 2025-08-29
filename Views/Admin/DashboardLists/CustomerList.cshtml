@@ -1,0 +1,26 @@
+﻿@model List<OishiBite.Models.CustomerInfoViewModel>
+@{
+    ViewData["Title"] = "Customer List";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Shipping Address</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var customer in Model)
+        {
+            <tr>
+                <td>@customer.FullName</td>
+                <td>@customer.Email</td>
+                <td>@customer.Phone</td>
+                <td>@customer.ShippingAddress</td>
+            </tr>
+        }
+    </tbody>
+</table>

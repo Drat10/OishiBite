@@ -1,0 +1,170 @@
+﻿/* Container & Section */
+.order-detail {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgb(0 0 0 / 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+    /* Headings */
+    .order-detail h2 {
+        font-size: 2.4rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #2c3e50;
+    }
+
+    .order-detail h4 {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        color: #34495e;
+        font-weight: 600;
+    }
+
+    /* Paragraphs */
+    .order-detail p {
+        font-size: 1rem;
+        color: #555;
+        margin: 6px 0;
+    }
+
+/* Table */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 1rem;
+    color: #2c3e50;
+}
+
+    .table thead tr {
+        background-color: #2980b9;
+        color: #fff;
+    }
+
+    .table th, .table td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .table tbody tr:hover {
+        background-color: #f1f7fb;
+    }
+
+/* Buttons */
+.btn {
+    cursor: pointer;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.btn-sm {
+    padding: 5px 12px;
+    font-size: 0.85rem;
+}
+
+/* Primary outline button */
+.btn-outline-primary {
+    background-color: transparent;
+    color: #2980b9;
+    border-color: #2980b9;
+}
+
+    .btn-outline-primary:hover {
+        background-color: #2980b9;
+        color: #fff;
+    }
+
+/* Secondary disabled button */
+.btn-outline-secondary {
+    background-color: transparent;
+    color: #7f8c8d;
+    border-color: #7f8c8d;
+    cursor: not-allowed;
+}
+
+    .btn-outline-secondary:hover {
+        background-color: transparent;
+        color: #7f8c8d;
+    }
+
+/* Success button in modal */
+.btn-success {
+    background-color: #27ae60;
+    border-color: #27ae60;
+    color: white;
+}
+
+    .btn-success:hover {
+        background-color: #219150;
+        border-color: #219150;
+        color: white;
+    }
+
+/* Modal styling overrides (Bootstrap modals) */
+.modal-content {
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    font-size: 1rem;
+}
+
+.modal-header {
+    background-color: #2980b9;
+    color: white;
+    border-bottom: none;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    padding: 1rem 1.5rem;
+}
+
+.modal-title {
+    font-weight: 600;
+}
+
+.modal-body label {
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+    color: #34495e;
+}
+
+.modal-body select.form-select,
+.modal-body textarea.form-control {
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1.5px solid #ccc;
+    transition: border-color 0.3s ease;
+}
+
+    .modal-body select.form-select:focus,
+    .modal-body textarea.form-control:focus {
+        border-color: #2980b9;
+        box-shadow: 0 0 5px rgba(41, 128, 185, 0.4);
+        outline: none;
+    }
+
+/* Modal footer */
+.modal-footer {
+    border-top: none;
+    padding: 1rem 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .order-detail {
+        padding: 15px;
+        margin: 15px;
+    }
+
+    .table th, .table td {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+}

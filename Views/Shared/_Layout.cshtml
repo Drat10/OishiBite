@@ -1,0 +1,92 @@
+﻿@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Title -->
+    <title>@ViewData["Title"] - OishiBite</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="~/images/favicon.png" />
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+ 
+    <!-- Site CSS -->
+   <link href="~/css/site.css" rel="stylesheet" />
+
+    @RenderSection("Styles", required: false)
+</head>
+
+<body class="@currentAction">
+
+    <!-- Navbar -->
+    @Html.Partial("_Navbar")
+
+    <!-- Hero Section -->
+    @if (currentAction == "Index")
+    {
+        <div class="hero-section">
+            <div class="hero-text">
+                <h1>Delicious Meals Delivered To You</h1>
+                <p>Fresh, fast, and made with love. Explore our menu and order your favorite dish today!</p>
+                <div class="d-flex gap-3 justify-content-center align-items-center mt-3">
+                    <button class="btn btn-warning px-4 py-2">ORDER NOW</button>
+                    <button class="btn btn-light px-4 py-2 border">VIEW MORE</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="~/images/pic1.png" alt="Delicious Food" class="img-fluid" loading="lazy">
+            </div>
+        </div>
+    }
+
+    <!-- Main Content -->
+    <main class="container mt-4">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    @Html.Partial("_Footer")
+
+    <!-- Back to Top Button -->
+    <button onclick="topFunction()" id="backToTop" class="btn btn-warning" aria-label="Back to top">↑</button>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Back to Top Script -->
+    <script>
+        window.onscroll = function () { scrollFunction(); };
+
+        function scrollFunction() {
+            const btn = document.getElementById("backToTop");
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                btn.style.display = "block";
+            } else {
+                btn.style.display = "none";
+            }
+        }
+
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+    </script>
+
+
+    <!-- Optional Page Specific Scripts -->
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

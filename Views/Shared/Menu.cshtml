@@ -1,0 +1,491 @@
+﻿@model OishiBite.Models.Menu.MenuViewModel
+@{
+    ViewData["Title"] = "OishiBite Menu";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar Navigation -->
+        <div class="col-lg-2 col-md-3 sidebar-wrapper p-0">
+            <div class="logo-container text-center py-4">
+                <img src="/images/OishiBiteLogo.png" alt="OishiBite Logo" class="logo-img mb-2">
+                <h4 class="brand-name">OishiBite</h4>
+            </div>
+            <nav class="menu-nav">
+                <a href="@Url.Action("Menu", "Menu")" class="menu-item @(Model.SelectedCategoryName == "All Items" ? "active" : "")">All Items</a>
+                @foreach (var item in Model.Categories)
+                {
+                    <a href="@Url.Action("Category", "Menu", new { slug = item.Slug })" 
+                       class="menu-item @(Model.SelectedCategoryName == item.Name ? "active" : "")">@item.Name</a>
+                }
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-lg-10 col-md-9 main-content px-4 py-3">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="section-title">Discover our Menu</h2>
+                <div class="search-container">
+                    <form asp-action="Search" method="get" class="d-flex">
+                        <input type="text" name="query" class="form-control search-input" placeholder="Search menu...">
+                        <button type="submit" class="btn btn-link search-icon-btn">
+                            <i class="bi bi-search search-icon"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Category Cards Section -->
+            <div class="row category-section mb-5">
+                @foreach (var category in Model.Categories)
+                {
+                    var slug = category.Slug ?? category.Name.ToLower().Replace(" ", "-").Replace(",", "").Replace(".", "");
+                    <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                        <a href="@Url.Action("Category", "Menu", new { slug = slug })" class="category-card-link text-decoration-none">
+                            <div class="category-card">
+                                <div class="category-image">
+                                    <img src="@(category.ImagePath ?? "/images/default-category.jpg")" alt="@category.Name" class="img-fluid">
+                                    <div class="category-overlay">
+                                        <span class="view-text">View Items</span>
+                                    </div>
+                                </div>
+                                <div class="category-info mt-2 text-center">
+                                    <h5>@category.Name</h5>
+                                    <small>@category.ItemCount items</small>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+
+            <!-- Featured Banner -->
+            <div class="featured-banner mb-5" style="background-image: url('/images/dumplings.jpg')">
+                <div class="banner-content text-center text-white p-5">
+                    <h3 class="mb-2">Our Signature Dumplings</h3>
+                    <p class="mb-4">Handcrafted with authentic recipes</p>
+                    <a href="#featured" class="btn btn-light">Explore Now</a>
+                </div>
+            </div>
+
+            <!-- All Menu Items Section with Pagination -->
+            <div class="section-header d-flex justify-content-between align-items-center mb-4" id="featured">
+                <h2 class="section-title">@Model.SelectedCategoryName</h2>
+                <div class="view-controls">
+                    <button class="btn btn-sm btn-outline-secondary active" data-view="grid" data-section="all">
+                        <i class="bi bi-grid"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" data-view="list" data-section="all">
+                        <i class="bi bi-list-ul"></i>
+                    </button>
+                </div>
+            </div>
+
+            @if (Model.AllItems != null && Model.AllItems.Any())
+            {
+                <section class="all-items mb-5">
+                    <div class="row items-grid">
+                        @foreach (var item in Model.AllItems)
+                        {
+                            <div class="col-xl-4 col-lg-6 mb-4">
+                                <div class="menu-item-card">
+                                    <div class="item-image position-relative">
+                                        <img src="@(string.IsNullOrEmpty(item.ImagePath) ? "/images/default-item.jpg" : item.ImagePath)"
+                                             alt="@item.Name" class="img-fluid" />
+                                    </div>
+                                    <div class="item-details p-3">
+                                        <h5 class="item-name">@item.Name</h5>
+                                        <div class="item-meta d-flex justify-content-between align-items-center">
+                                            <div class="rating">
+                                                @{
+                                                    var rating = Math.Floor((double)item.Rating);
+                                                }
+                                                @for (int i = 0; i < 5; i++)
+                                                {
+                                                    <i class="bi @(i < rating ? "bi-star-fill" : "bi-star") text-warning"></i>
+                                                }
+                                                <small>(@item.ReviewCount)</small>
+                                            </div>
+                                            <div class="price-tag fw-bold">Rs @item.Price.ToString("F2")</div>
+                                        </div>
+                                        <div class="item-actions mt-3 d-flex justify-content-between">
+                                            <button class="btn btn-outline-secondary btn-sm" title="Add to favorites" type="button">
+                                                <i class="bi bi-heart"></i>
+                                            </button>
+
+                                            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="M_Id" value="@item.M_Id" />
+                                                <input type="hidden" name="Quantity" value="1" />
+                                                <button type="submit" class="btn btn-primary btn-sm">
+                                                    Add to Cart <i class="bi bi-cart-plus"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <!-- Pagination -->
+                    @if (Model.TotalPages > 1)
+                    {
+                        <div class="pagination-wrapper d-flex justify-content-center mt-4">
+                            <nav aria-label="Menu pagination">
+                                <ul class="pagination">
+                                    @if (Model.CurrentPage > 1)
+                                    {
+                                        <li class="page-item">
+                                            <a class="page-link" asp-action="Menu" asp-route-page="@(Model.CurrentPage - 1)" 
+                                               asp-route-categoryId="@Context.Request.Query["categoryId"]">
+                                                <i class="bi bi-chevron-left"></i> Previous
+                                            </a>
+                                        </li>
+                                    }
+
+                                    @{
+                                        var startPage = Math.Max(1, Model.CurrentPage - 2);
+                                        var endPage = Math.Min(Model.TotalPages, Model.CurrentPage + 2);
+                                    }
+
+                                    @if (startPage > 1)
+                                    {
+                                        <li class="page-item">
+                                            <a class="page-link" asp-action="Menu" asp-route-page="1" 
+                                               asp-route-categoryId="@Context.Request.Query["categoryId"]">1</a>
+                                        </li>
+                                        @if (startPage > 2)
+                                        {
+                                            <li class="page-item disabled">
+                                                <span class="page-link">...</span>
+                                            </li>
+                                        }
+                                    }
+
+                                    @for (int i = startPage; i <= endPage; i++)
+                                    {
+                                        <li class="page-item @(i == Model.CurrentPage ? "active" : "")">
+                                            <a class="page-link" asp-action="Menu" asp-route-page="@i" 
+                                               asp-route-categoryId="@Context.Request.Query["categoryId"]">@i</a>
+                                        </li>
+                                    }
+
+                                    @if (endPage < Model.TotalPages)
+                                    {
+                                        @if (endPage < Model.TotalPages - 1)
+                                        {
+                                            <li class="page-item disabled">
+                                                <span class="page-link">...</span>
+                                            </li>
+                                        }
+                                        <li class="page-item">
+                                            <a class="page-link" asp-action="Menu" asp-route-page="@Model.TotalPages" 
+                                               asp-route-categoryId="@Context.Request.Query["categoryId"]">@Model.TotalPages</a>
+                                        </li>
+                                    }
+
+                                    @if (Model.CurrentPage < Model.TotalPages)
+                                    {
+                                        <li class="page-item">
+                                            <a class="page-link" asp-action="Menu" asp-route-page="@(Model.CurrentPage + 1)" 
+                                               asp-route-categoryId="@Context.Request.Query["categoryId"]">
+                                                Next <i class="bi bi-chevron-right"></i>
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </nav>
+                        </div>
+
+                        <!-- Pagination Info -->
+                        <div class="pagination-info text-center mt-3">
+                            <small class="text-muted">
+                                Showing @((Model.CurrentPage - 1) * Model.ItemsPerPage + 1) to 
+                                @(Math.Min(Model.CurrentPage * Model.ItemsPerPage, Model.TotalItems)) 
+                                of @Model.TotalItems items
+                            </small>
+                        </div>
+                    }
+                </section>
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="empty-section text-center py-5">
+                        <i class="bi bi-grid display-1 text-muted mb-3"></i>
+                        <p class="text-muted">No menu items available at the moment.</p>
+                    </div>
+                </div>
+            }
+
+            <!-- Trending Items Section -->
+            <div class="section-header d-flex justify-content-between align-items-center mb-4" id="trending">
+                <h3 class="section-title">🔥 Trending Items</h3>
+                <div class="view-controls">
+                    <button class="btn btn-sm btn-outline-secondary active" data-view="grid" data-section="trending">
+                        <i class="bi bi-grid"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" data-view="list" data-section="trending">
+                        <i class="bi bi-list-ul"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row trending-items mb-5">
+                @if (Model?.TrendingItems != null && Model.TrendingItems.Any())
+                {
+                    foreach (var item in Model.TrendingItems.Where(i => i != null && i.IsAvailable))
+                    {
+                        if (!string.IsNullOrEmpty(item.Name))
+                        {
+                            <div class="col-xl-4 col-lg-6 mb-4">
+                                <div class="menu-item-card trending-card">
+                                    <div class="item-image position-relative">
+                                        <img src="@(string.IsNullOrEmpty(item.ImagePath) ? "/images/default-item.jpg" : item.ImagePath)"
+                                             alt="@item.Name" class="img-fluid" />
+                                        <div class="trending-badge">
+                                            <i class="bi bi-fire"></i> Trending
+                                        </div>
+                                    </div>
+                                    <div class="item-details p-3">
+                                        <h5 class="item-name">@item.Name</h5>
+                                        <div class="item-meta d-flex justify-content-between align-items-center">
+                                            <div class="rating">
+                                                @{
+                                                    var rating = Math.Floor((double)item.Rating);
+                                                }
+                                                @for (int i = 0; i < 5; i++)
+                                                {
+                                                    <i class="bi @(i < rating ? "bi-star-fill" : "bi-star") text-warning"></i>
+                                                }
+                                                <small>(@item.ReviewCount)</small>
+                                            </div>
+                                            <div class="price-tag fw-bold">Rs @item.Price.ToString("F2")</div>
+                                        </div>
+                                        <div class="item-actions mt-3 d-flex justify-content-between">
+                                            <button class="btn btn-outline-secondary btn-sm" title="Add to favorites" type="button">
+                                                <i class="bi bi-heart"></i>
+                                            </button>
+
+                                            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="M_Id" value="@item.M_Id" />
+                                                <input type="hidden" name="Quantity" value="1" />
+                                                <button type="submit" class="btn btn-primary btn-sm">
+                                                    Add to Cart <i class="bi bi-cart-plus"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <div class="empty-section text-center py-5">
+                            <i class="bi bi-fire display-1 text-muted mb-3"></i>
+                            <p class="text-muted">No trending items available at the moment.</p>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Recommended Items Section -->
+            <div class="section-header d-flex justify-content-between align-items-center mb-4" id="recommended">
+                <h3 class="section-title">⭐ Recommended For You</h3>
+                <div class="view-controls">
+                    <button class="btn btn-sm btn-outline-secondary active" data-view="grid" data-section="recommended">
+                        <i class="bi bi-grid"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" data-view="list" data-section="recommended">
+                        <i class="bi bi-list-ul"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row recommended-items mb-5">
+                @if (Model?.RecommendedItems != null && Model.RecommendedItems.Any())
+                {
+                    foreach (var item in Model.RecommendedItems.Where(i => i != null && i.IsAvailable))
+                    {
+                        if (!string.IsNullOrEmpty(item.Name))
+                        {
+                            <div class="col-xl-4 col-lg-6 mb-4">
+                                <div class="menu-item-card recommended-card">
+                                    <div class="item-image position-relative">
+                                        <img src="@(string.IsNullOrEmpty(item.ImagePath) ? "/images/default-item.jpg" : item.ImagePath)"
+                                             alt="@item.Name" class="img-fluid" />
+                                        <div class="recommended-badge">
+                                            <i class="bi bi-star-fill"></i> For You
+                                        </div>
+                                    </div>
+                                    <div class="item-details p-3">
+                                        <h5 class="item-name">@item.Name</h5>
+                                        <div class="item-meta d-flex justify-content-between align-items-center">
+                                            <div class="rating">
+                                                @{
+                                                    var rating = Math.Floor((double)item.Rating);
+                                                }
+                                                @for (int i = 0; i < 5; i++)
+                                                {
+                                                    <i class="bi @(i < rating ? "bi-star-fill" : "bi-star") text-warning"></i>
+                                                }
+                                                <small>(@item.ReviewCount)</small>
+                                            </div>
+                                            <div class="price-tag fw-bold">Rs @item.Price.ToString("F2")</div>
+                                        </div>
+                                        <div class="item-actions mt-3 d-flex justify-content-between">
+                                            <button class="btn btn-outline-secondary btn-sm" title="Add to favorites" type="button">
+                                                <i class="bi bi-heart"></i>
+                                            </button>
+
+                                            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="M_Id" value="@item.M_Id" />
+                                                <input type="hidden" name="Quantity" value="1" />
+                                                <button type="submit" class="btn btn-success btn-sm">
+                                                    Add to Cart <i class="bi bi-cart-plus"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <div class="empty-section text-center py-5">
+                            <i class="bi bi-star display-1 text-muted mb-3"></i>
+                            <p class="text-muted">No recommendations available. Try ordering some items to get personalized suggestions!</p>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Popular Items Section -->
+            <div class="section-header d-flex justify-content-between align-items-center mb-4" id="popular">
+                <h3 class="section-title">📋 Popular Items</h3>
+                <div class="view-controls">
+                    <button class="btn btn-sm btn-outline-secondary active" data-view="grid" data-section="popular">
+                        <i class="bi bi-grid"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" data-view="list" data-section="popular">
+                        <i class="bi bi-list-ul"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row popular-items">
+                @if (Model?.PopularItems != null && Model.PopularItems.Any())
+                {
+                    foreach (var item in Model.PopularItems.Where(i => i != null && i.IsAvailable))
+                    {
+                        if (!string.IsNullOrEmpty(item.Name))
+                        {
+                            <div class="col-xl-4 col-lg-6 mb-4">
+                                <div class="menu-item-card popular-card">
+                                    <div class="item-image position-relative">
+                                        <img src="@(string.IsNullOrEmpty(item.ImagePath) ? "/images/default-item.jpg" : item.ImagePath)"
+                                             alt="@item.Name" class="img-fluid" />
+                                        <div class="popular-badge">
+                                            <i class="bi bi-trophy-fill"></i> Popular
+                                        </div>
+                                    </div>
+                                    <div class="item-details p-3">
+                                        <h5 class="item-name">@item.Name</h5>
+                                        <div class="item-meta d-flex justify-content-between align-items-center">
+                                            <div class="rating">
+                                                @{
+                                                    var rating = Math.Floor((double)item.Rating);
+                                                }
+                                                @for (int i = 0; i < 5; i++)
+                                                {
+                                                    <i class="bi @(i < rating ? "bi-star-fill" : "bi-star") text-warning"></i>
+                                                }
+                                                <small>(@item.ReviewCount)</small>
+                                            </div>
+                                            <div class="price-tag fw-bold">Rs @item.Price.ToString("F2")</div>
+                                        </div>
+                                        <div class="item-actions mt-3 d-flex justify-content-between">
+                                            <button class="btn btn-outline-secondary btn-sm" title="Add to favorites" type="button">
+                                                <i class="bi bi-heart"></i>
+                                            </button>
+
+                                            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="M_Id" value="@item.M_Id" />
+                                                <input type="hidden" name="Quantity" value="1" />
+                                                <button type="submit" class="btn btn-primary btn-sm">
+                                                    Add to Cart <i class="bi bi-cart-plus"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                }
+                else
+                {
+                    <div class="col-12">
+                        <div class="empty-section text-center py-5">
+                            <i class="bi bi-trophy display-1 text-muted mb-3"></i>
+                            <p class="text-muted">No popular items available.</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div> <!-- End Main Content -->
+    </div> <!-- End Row -->
+</div> <!-- End Container -->
+
+@section Styles {
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="~/css/menu.css" rel="stylesheet" />
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        @if (TempData["CartSuccess"] != null)
+        {
+            <text>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success!',
+                    text: '@TempData["CartSuccess"]',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            </text>
+        }
+        
+        // View toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const viewButtons = document.querySelectorAll('[data-view]');
+            
+            viewButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const view = this.dataset.view;
+                    const section = this.dataset.section;
+                    
+                    // Toggle active state
+                    const sectionButtons = document.querySelectorAll(`[data-section="${section}"]`);
+                    sectionButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Here you can add logic to change the view layout
+                    // For now, we'll keep the grid view
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "Order Confirmation";
+    var dish = ViewBag.Dish;
+}
+
+<div class="container mt-4 text-center">
+    <h3>You chose <strong>@dish.Name</strong> without a drink.</h3>
+    <p>Would you like to continue to checkout?</p>
+
+    <a href="/Order/Confirm?dishId=@dish.Id" class="btn btn-primary">Proceed to Checkout</a>
+    <a href="/Menu" class="btn btn-outline-dark">Go Back</a>
+</div>

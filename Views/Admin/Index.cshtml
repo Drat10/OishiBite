@@ -1,0 +1,10 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2>Welcome to Admin Panel</h2>
+<p>This is the admin landing page. You can manage menu items, view reports, and more.</p>
+<div>
+    <a class="btn btn-primary" href="@Url.Action("Dashboard", "Admin")">Go to Full Dashboard</a>
+</div>

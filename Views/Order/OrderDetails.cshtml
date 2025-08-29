@@ -1,0 +1,100 @@
+﻿@model OishiBite.Models.OrdersModels.OrderDetailViewModel
+@{
+    ViewData["Title"] = "Order Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="order-detail">
+    <h2>Order Details</h2>
+    <p><strong>Order ID:</strong> @Model.OrderId</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+    <p><strong>Ordered On:</strong> @Model.OrderDate.ToString("MMMM dd, yyyy")</p>
+
+    <h4>Items</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Qty</th>
+                <th>Price</th>
+                @if (Model.Status == "Delivered")
+                {
+                    <th>Review</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.MenuItems)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Quantity</td>
+                    <td>Rs. @item.Price</td>
+                    @if (Model.Status == "Delivered")
+                    {
+                        <td>
+                            @if (item.IsReviewedByUser)
+                            {
+                                <button class="btn btn-sm btn-outline-secondary" disabled title="Already reviewed">
+                                    Reviewed <i class="bi bi-check-circle"></i>
+                                </button>
+                            }
+                            else
+                            {
+                                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#rateModal_@item.M_Id">
+                                    Rate
+                                </button>
+                            }
+                        </td>
+                    }
+                </tr>
+
+             <!-- Rating Modal -->
+                <div class="modal fade" id="rateModal_@item.M_Id" tabindex="-1" aria-labelledby="rateModalLabel_@item.M_Id" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                           <form asp-controller="Order" asp-action="SubmitReview" method="post">
+                                <input type="hidden" name="MenuItemId" value="@item.M_Id" />
+                                <input type="hidden" name="OrderId" value="@Model.OrderId" />
+                                @Html.AntiForgeryToken()
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="rateModalLabel_@item.M_Id">Rate @item.Name</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <label for="rating">Rating (1–5)</label>
+                                    <select name="Rating" class="form-select" required>
+                                        <option value="">Select</option>
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <option value="@i">@i Star@(i > 1 ? "s" : "")</option>
+                                        }
+                                    </select>
+
+                                    <label for="comment" class="mt-2">Comment</label>
+                                    <textarea name="Comment" class="form-control" rows="3" placeholder="Leave a comment (optional)"></textarea>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="submit" class="btn btn-success">Submit</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            }
+        </tbody>
+    </table>
+
+    <p><strong>Total:</strong> Rs. @Model.TotalAmount</p>
+  @if (Model.Status == "Pending" || Model.Status == "InProgress")
+{
+    <form asp-controller="Order" asp-action="CancelOrder" method="post" onsubmit="return confirm('Are you sure you want to cancel this order?');">
+        <input type="hidden" name="orderId" value="@Model.OrderId" />
+        <button type="submit" class="btn btn-danger">Cancel Order</button>
+    </form>
+}
+
+</section>
+@section Styles {
+        <link href="~/css/orderdetails.css" rel="stylesheet" />
+}

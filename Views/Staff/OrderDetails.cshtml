@@ -1,0 +1,46 @@
+﻿@model OishiBite.Models.OrdersModels.Order
+
+@using OishiBite.Models.OrdersModels
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Order Details";
+}
+
+<h2 class="mb-4">Order Details - #@Model.OrderId</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <p><strong>Customer:</strong> @Model.User?.FullName</p>
+        <p><strong>Email:</strong> @Model.User?.Email</p>
+        <p><strong>Date:</strong> @Model.OrderDate.ToString("f")</p>
+        <p><strong>Status:</strong> @Model.Status</p>
+        <p><strong>Payment Method:</strong> @Model.PaymentMethod</p>
+
+        <hr />
+        <h5>Items:</h5>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Food</th>
+                    <th>Qty</th>
+                    <th>Unit Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderItems)
+                {
+                    <tr>
+                        <td>@item.MenuItem?.Name</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Price.ToString("C")</td>
+                        <td>@(item.Price * item.Quantity).ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <h5 class="text-end mt-3">Total: @Model.TotalAmount.ToString("C")</h5>
+    </div>
+</div>

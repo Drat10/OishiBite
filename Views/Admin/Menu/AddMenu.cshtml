@@ -1,0 +1,63 @@
+﻿@model OishiBite.Models.Menu.MenuItemViewModel
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Add Menu";
+}
+
+<h2>Add New Menu Item</h2>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul>
+        @foreach (var state in ViewData.ModelState)
+        {
+            foreach (var error in state.Value.Errors)
+            {
+                <li><strong>@state.Key</strong>: @error.ErrorMessage</li>
+            }
+        }
+        </ul>
+    </div>
+}
+
+<form asp-action="AddMenu" method="post" enctype="multipart/form-data">
+   <div class="form-group">
+    <label asp-for="Name"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="Price"></label>
+    <input asp-for="Price" class="form-control" />
+    <span asp-validation-for="Price" class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="Mc_Id">Category</label>
+    <select asp-for="Mc_Id" asp-items="Model.Categories" class="form-control" required>
+    <option value="">-- Select Category --</option>
+</select>
+    <span asp-validation-for="Mc_Id" class="text-danger"></span>
+</div>
+
+<div class="form-group">
+    <label asp-for="ImageFile">Image</label>
+    <input asp-for="ImageFile" type="file" class="form-control" />
+    <span asp-validation-for="ImageFile" class="text-danger"></span>
+</div>
+
+
+    <button type="submit" class="btn btn-primary">Add Menu</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

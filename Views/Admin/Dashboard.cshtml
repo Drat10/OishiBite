@@ -1,0 +1,107 @@
+﻿@model OishiBite.Models.Admin.DashboardViewModel
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Dashboard";
+}
+<div class="dashboard-welcome">
+    <h1 class="welcome-title">Welcome to OishiBite Admin</h1>
+    <p class="welcome-subtitle">Here's what's happening with your restaurant today</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card sales">
+        <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+        <div class="stat-value">@Model.TotalSales.ToString("C")</div>
+        <div class="stat-label">Total Sales</div>
+        <a href="@Url.Action("SalesList", "Admin")" class="stat-link"><span>View Details</span><i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="stat-card orders">
+        <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+        <div class="stat-value">@Model.TotalOrders.ToString("N0")</div>
+        <div class="stat-label">Total Orders</div>
+        <a href="@Url.Action("AdminOrderList", "Admin")" class="stat-link"><span>View Orders</span><i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="stat-card food">
+        <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+        <div class="stat-value">@Model.FoodSold.ToString("N0")</div>
+        <div class="stat-label">Food Items Sold</div>
+        <a href="@Url.Action("FoodSoldList", "Admin")" class="stat-link"><span>View Report</span><i class="fas fa-arrow-right"></i></a>
+    </div>
+
+    <div class="stat-card customers">
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+        <div class="stat-value">@Model.NewCustomers.ToString("N0")</div>
+        <div class="stat-label">New Customers</div>
+       <a href="@Url.Action("Customers", "Admin")" class="stat-link">View Customers</a><span>View Customers</span><i class="fas fa-arrow-right"></i></a>
+    </div>
+</div>
+
+<div class="content-grid">
+    <div class="section-card">
+        <h2 class="section-title"><div class="section-icon"><i class="fas fa-trophy"></i></div>Top Performing Foods</h2>
+        @if (Model.TopFoods != null && Model.TopFoods.Count > 0)
+        {
+            <div class="table-responsive">
+                <table class="foods-table">
+                    <thead><tr><th>Rank</th><th>Food Name</th><th>Sales Count</th></tr></thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.TopFoods.Count; i++)
+                        {
+                            <tr>
+                                <td>
+                                    @if (i == 0) { <i class="fas fa-crown" style="color: #f59e0b;"></i> }
+                                    #@(i + 1)
+                                </td>
+                                <td>@Model.TopFoods[i].Name</td>
+                                <td><strong>@Model.TopFoods[i].Sales</strong>@if (i == 0) { <span style="color: #10b981;">🔥</span> }</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state"><i class="fas fa-chart-bar"></i><p>No food sales data available yet.</p></div>
+        }
+    </div>
+
+    <div class="section-card">
+        <h2 class="section-title"><div class="section-icon"><i class="fas fa-credit-card"></i></div>Payment Methods</h2>
+        <div class="payment-grid">
+            <div class="payment-item"><div class="payment-value">@Model.CashPayments.ToString("N0")</div><div class="payment-label">Cash Payments</div></div>
+            <div class="payment-item"><div class="payment-value">@Model.OnlinePayments.ToString("N0")</div><div class="payment-label">Online Payments</div></div>
+        </div>
+        <div style="margin-top:2rem; padding-top:2rem; border-top:1px solid #e2e8f0;">
+            <span>Total Transactions: <strong>@(Model.CashPayments + Model.OnlinePayments)</strong></span>
+            <span>
+                Online: <strong>@(Model.CashPayments + Model.OnlinePayments > 0 
+                    ? Math.Round((double)Model.OnlinePayments / (Model.CashPayments + Model.OnlinePayments) * 100, 1) 
+                    : 0)%</strong>
+            </span>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const statValues = document.querySelectorAll('.stat-value');
+            statValues.forEach(stat => {
+                const finalValue = stat.textContent;
+                stat.textContent = '0';
+                let current = 0;
+                const timer = setInterval(() => {
+                    current++;
+                    stat.textContent = current.toLocaleString();
+                    if (current >= parseInt(finalValue.replace(/[^\d]/g, ''))) {
+                        stat.textContent = finalValue;
+                        clearInterval(timer);
+                    }
+                }, 25);
+            });
+        });
+    </script>
+}

@@ -1,0 +1,13 @@
+﻿@model OishiBite.Models.OrdersModels.OrderConfirmationViewModel
+@{
+    ViewData["Title"] = "Order Confirmation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="order-confirmation">
+    <h2>Thank you for your order!</h2>
+    <p>Your order has been placed successfully.</p>
+    <p><strong>Order ID:</strong> @Model.OrderId</p>
+    <p><strong>Total Amount:</strong> Rs. @Model.TotalAmount</p>
+    <a href="@Url.Action("OrderList", "Order")" class="btn btn-primary">View My Orders</a>
+</section>

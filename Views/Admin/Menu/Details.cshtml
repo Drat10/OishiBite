@@ -1,0 +1,36 @@
+﻿@model OishiBite.Models.Menu.MenuItem
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Menu Item Details";
+}
+
+<div class="container">
+    <h2>Menu Item Details</h2>
+
+    <div class="card mb-4" style="max-width: 600px;">
+        <div class="row g-0">
+            <div class="col-md-4">
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <img src="@Model.ImagePath" class="img-fluid rounded-start" alt="@Model.Name" />
+                }
+                else
+                {
+                    <img src="~/images/no-image.png" class="img-fluid rounded-start" alt="No Image" />
+                }
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h3 class="card-title">@Model.Name</h3>
+                    <p class="card-text"><strong>Price:</strong> @Model.Price.ToString("C")</p>
+                    <p class="card-text"><strong>Category:</strong> @Model.Category?.Name ?? "N/A"</p>
+                    <p class="card-text"><strong>Rating:</strong> @Model.Rating</p>
+                    <p class="card-text"><strong>Review Count:</strong> @Model.ReviewCount</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a asp-action="MenuList" asp-controller="Admin" class="btn btn-secondary">Back to Menu List</a>
+</div>

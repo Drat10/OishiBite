@@ -1,0 +1,23 @@
+﻿<section class="special-deals py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4 text-warning">Special Deals</h2>
+        <div class="row justify-content-center">
+            @foreach (var deal in Model)
+            {
+                <div class="col-md-3 col-sm-6 col-12 mb-4">
+                    <div class="deal-card bg-white rounded shadow-sm p-3 position-relative h-100 d-flex flex-column">
+                        <div class="position-relative">
+                            <img src="@Url.Content(deal.ImagePath)" class="img-fluid rounded mb-3" alt="@deal.ItemName" style="height: 200px; object-fit: cover;">
+                            <div class="discount position-absolute top-0 start-0 bg-danger text-white px-2 py-1 rounded-end">
+                                @deal.DiscountPercentage% Off
+                            </div>
+                        </div>
+                        <h5 class="fw-bold">@deal.ItemName</h5>
+                        <p class="text-muted mb-2">@deal.DaysRemaining days remaining</p>
+                        <a href="@deal.DealLink" class="btn btn-warning btn-sm mt-auto">Order Now</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

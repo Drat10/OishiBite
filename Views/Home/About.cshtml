@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "About Us";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="about-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4">
+                <img src="~/images/about-food.jpg" alt="Delicious food served at OishiBite" class="about-image img-fluid rounded shadow" />
+            </div>
+            <div class="col-md-6">
+                <h2 class="about-title">Welcome to <span class="text-highlight">OishiBite</span></h2>
+                <p class="about-lead">
+                    OishiBite is your one-stop destination for discovering and ordering your favorite meals from local restaurants with just a few clicks. We bring a variety of cuisines and dishes right to your fingertips — fast, fresh, and flavorful.
+                </p>
+                <p>
+                    Whether you're craving momos, burgers, pizzas, or traditional Nepali khaja sets, OishiBite offers a smooth and delightful experience from menu browsing to doorstep delivery. Our platform connects food lovers with passionate chefs and trusted eateries around the city.
+                </p>
+                <p>
+                    Founded by foodies, for foodies — our mission is to make food ordering seamless, affordable, and enjoyable for everyone. Join our growing family and indulge in the ultimate food adventure!
+                </p>
+                <a href="/Home/Menu" class="btn btn-main mt-3">🍽️ Browse Our Menu</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <link href="~/css/About.css" rel="stylesheet" />
+}

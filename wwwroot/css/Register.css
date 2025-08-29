@@ -1,0 +1,332 @@
+﻿    /* General Styles */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Raleway', sans-serif;
+        background-color: #fdf2f1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* Wrapper to center the container */
+    .wrapper {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    /* Container */
+    .container {
+        display: flex;
+        width: 100%;
+        max-width: 800px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+    }
+
+    /* Panels */
+    .left-panel, .right-panel {
+        width: 50%;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* Left Panel (Form) */
+    .left-panel {
+        background-color: #ffffff;
+    }
+
+    /* Right Panel (Image/Text) */
+    .right-panel {
+        background: linear-gradient(135deg, #e4c5c1 0%, #d8a7b1 100%);
+        text-align: center;
+    }
+
+    /* Logo */
+    .logo {
+        font-family: 'Brush Script MT', cursive;
+        font-size: 28px;
+        color: #6b3e3e;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    /* Input Groups */
+    .input-group {
+        width: 100%;
+        margin-bottom: 16px;
+        position: relative;
+    }
+
+        .input-group label {
+            font-size: 14px;
+            color: #2a2a2a;
+            margin-bottom: 6px;
+            display: block;
+            font-weight: 600;
+        }
+
+    /* Input Fields */
+    .input-box {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d1d1d1;
+        border-radius: 8px;
+        font-size: 14px;
+        background-color: #fafafa;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .input-box:focus {
+            border-color: #6b3e3e;
+            box-shadow: 0 0 8px rgba(107, 62, 62, 0.2);
+            outline: none;
+        }
+
+    /* Phone Input */
+    .phone-group .phone-input {
+        display: flex;
+        align-items: center;
+    }
+
+    .phone-group .country-code {
+        padding: 12px;
+        background-color: #f5f5f5;
+        border: 1px solid #d1d1d1;
+        border-right: none;
+        border-radius: 8px 0 0 8px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .phone-group .phone-number {
+        border-radius: 0 8px 8px 0;
+        flex-grow: 1;
+    }
+
+    /* Terms and Conditions */
+    .terms {
+        font-size: 12px;
+        color: #4a4a4a;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+    }
+
+        .terms input[type="checkbox"] {
+            margin-right: 8px;
+            accent-color: #6b3e3e;
+        }
+
+        .terms a {
+            color: #005f73;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .terms a:hover {
+                text-decoration: underline;
+                color: #003d4d;
+            }
+
+    /* Sign Up Button */
+    .btn-signup {
+        width: 100%;
+        padding: 12px;
+        background-color: #3a2525;
+        color: #ffffff;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        text-transform: uppercase;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+        .btn-signup:hover {
+            background-color: #5c3b3b;
+            transform: translateY(-2px);
+        }
+
+        .btn-signup:disabled {
+            background-color: #a0a0a0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+    /* Right Panel Content */
+    .right-panel h2 {
+        color: #ffffff;
+        font-size: 20px;
+        margin-bottom: 20px;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .right-panel img {
+        max-width: 200px;
+        height: auto;
+        transition: transform 0.3s ease;
+    }
+
+        .right-panel img:hover {
+            transform: scale(1.05);
+        }
+
+    /* Error Messages */
+    .summary-error {
+        background-color: #ffebeb;
+        color: #c0392b;
+        padding: 8px;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    .text-danger {
+        color: #c0392b;
+        font-size: 12px;
+        margin-top: 6px;
+        display: block;
+    }
+
+    /* Divider (Or) */
+    .divider {
+        text-align: center;
+        font-size: 14px;
+        color: #888;
+        margin: 16px 0;
+        position: relative;
+    }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background-color: #d1d1d1;
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+    /* Sign-in Text */
+    .signin-text {
+        font-size: 14px;
+        text-align: center;
+        margin-top: 16px;
+        color: #333;
+    }
+
+        .signin-text a {
+            color: #005f73;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .signin-text a:hover {
+                color: #003d4d;
+                text-decoration: underline;
+            }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .wrapper {
+            padding: 10px;
+        }
+
+        .container {
+            flex-direction: column;
+            max-width: 100%;
+        }
+
+        .left-panel, .right-panel {
+            width: 100%;
+            padding: 20px;
+        }
+
+            .right-panel h2 {
+                font-size: 18px;
+            }
+
+            .right-panel img {
+                max-width: 150px;
+            }
+
+        .logo {
+            font-size: 24px;
+        }
+
+        .btn-signup {
+            font-size: 14px;
+            padding: 10px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .input-box {
+            padding: 10px;
+            font-size: 13px;
+        }
+
+        .input-group label {
+            font-size: 13px;
+        }
+
+        .phone-group .country-code {
+            padding: 10px;
+            font-size: 13px;
+        }
+
+        .terms {
+            font-size: 11px;
+        }
+
+        .right-panel h2 {
+            font-size: 16px;
+        }
+    }
+
+    /* Accessibility Enhancements */
+    :focus-visible {
+        outline: 2px solid #6b3e3e;
+        outline-offset: 2px;
+    }
+
+    input[type="checkbox"]:focus-visible {
+        outline: 2px solid #6b3e3e;
+        outline-offset: 2px;
+    }
+
+    /* Inline Row for Potential Future Use */
+    .row-inline {
+        display: flex;
+        gap: 20px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .half-width {
+        flex: 1;
+        min-width: 45%;
+    }

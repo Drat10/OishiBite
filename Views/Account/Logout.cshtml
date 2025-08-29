@@ -1,0 +1,13 @@
+﻿@model string
+@{
+    ViewBag.Title = "Confirm Logout";
+    Layout = "_Layout"; // Or null if no layout
+}
+
+<h2>Logout Confirmation</h2>
+<p>Are you sure you want to log out, <strong>@Model</strong>?</p>
+
+<form asp-action="LogoutConfirmed" method="post">
+    <button type="submit" class="btn btn-danger">Yes, log me out</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

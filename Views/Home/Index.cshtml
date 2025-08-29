@@ -1,0 +1,47 @@
+﻿@model OishiBite.Models.HomePageViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] - OishiBite</title>
+  
+
+</head>
+<body>
+
+    <!-- Special Deals Section -->
+    @Html.Partial("_SpecialDeals", Model.SpecialDeals)
+
+
+    <!-- Special Menu Section -->
+    <section class="special-menu">
+        <h2>TODAY'S SPECIAL MENU</h2>
+        <p>Enjoy special dishes with exclusive discounts today!</p>
+        <button class="btn btn-order">Order Now</button>
+    </section>
+
+    <!-- Features Section -->
+    <div class="container pb-5">
+        <section class="features">
+            <div class="feature-box">
+                <h4>🍽 Quality Food</h4>
+            </div>
+            <div class="feature-box">
+                <h4>🚚 Fast Delivery</h4>
+            </div>
+            <div class="feature-box">
+                <h4>💻 Online Order</h4>
+            </div>
+            <div class="feature-box">
+                <h4>🕒 24/7 Service</h4>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+﻿@model OishiBite.Models.Menu.MenuViewModel
+@{
+    ViewData["Title"] = "Menu";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Explore Our Menu</h2>
+
+    <!-- Search Bar -->
+    <form asp-action="Search" method="get" class="input-group mb-4">
+        <input type="text" name="query" class="form-control" placeholder="Search for food or category..." />
+        <button class="btn btn-outline-secondary" type="submit">Search</button>
+    </form>
+
+    <!-- Categories -->
+    <div class="mb-4">
+        <h5>Categories</h5>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="Menu" class="btn btn-sm @(Model.SelectedCategoryName == "All Items" ? "btn-primary" : "btn-outline-primary")">
+                All Items
+            </a>
+            @foreach (var category in Model.Categories)
+            {
+                <a asp-action="Category" asp-route-slug="@category.Slug"
+                   class="btn btn-sm @(Model.SelectedCategoryName == category.Name ? "btn-primary" : "btn-outline-primary")">
+                    @category.Name (@category.ItemCount)
+                </a>
+            }
+        </div>
+    </div>
+
+    <!-- Section: Selected or Search Result -->
+    <div class="mt-4">
+        <h4 class="mb-3">@Model.SelectedCategoryName</h4>
+
+        @if (Model.PopularItems != null && Model.PopularItems.Any())
+        {
+            <div class="row">
+                @foreach (var item in Model.PopularItems)
+                {
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <img src="@item.ImagePath" class="card-img-top" alt="@item.Name" />
+                            <div class="card-body">
+                                <h6 class="card-title">@item.Name</h6>
+                                <p class="card-text">@item.Category?.Name</p>
+                                <p class="card-text fw-bold text-success">Rs. @item.Price</p>
+                                <p class="card-text text-muted">
+                                    ⭐ @item.Rating (@item.ReviewCount reviews)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">No items found.</div>
+        }
+    </div>
+
+    <!-- Section: Trending Items -->
+    <div class="mt-5">
+        <h4 class="mb-3">🔥 Trending Items</h4>
+
+        @if (Model.TrendingItems != null && Model.TrendingItems.Any())
+        {
+            <div class="row">
+                @foreach (var item in Model.TrendingItems)
+                {
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100 border border-warning shadow-sm">
+                            <img src="@item.ImagePath" class="card-img-top" alt="@item.Name" />
+                            <div class="card-body">
+                                <h6 class="card-title">@item.Name</h6>
+                                <p class="card-text">@item.Category?.Name</p>
+                                <p class="card-text fw-bold text-success">Rs. @item.Price</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">No trending items at the moment.</p>
+        }
+    </div>
+
+    <!-- Section: Recommended Items -->
+    <div class="mt-5">
+        <h4 class="mb-3">💡 Recommended for You</h4>
+
+        @if (Model.RecommendedItems != null && Model.RecommendedItems.Any())
+        {
+            <div class="row">
+                @foreach (var item in Model.RecommendedItems)
+                {
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100 border border-success shadow-sm">
+                            <img src="@item.ImagePath" class="card-img-top" alt="@item.Name" />
+                            <div class="card-body">
+                                <h6 class="card-title">@item.Name</h6>
+                                <p class="card-text">@item.Category?.Name</p>
+                                <p class="card-text fw-bold text-success">Rs. @item.Price</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="text-muted">No recommendations found. Order more to get personalized suggestions!</p>
+        }
+    </div>
+</div>
